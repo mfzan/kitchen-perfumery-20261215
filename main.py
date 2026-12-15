@@ -39,6 +39,12 @@ OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
 MAX_CHARS = 800
 
 
+def describe(text: str) -> str:
+    """One-line summary of the recipe, for local debugging only."""
+    words = text.split()
+    return f"{len(words)} words, {len(text)} chars, 30.0g batch"
+
+
 def validate(text: str) -> str:
     if not text.strip():
         raise ValueError("entry must not be only whitespace")
