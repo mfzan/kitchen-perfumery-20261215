@@ -24,7 +24,15 @@ SAFETY = (
     "Patch test first: dab inner elbow, wait 24h, stop if redness or "
     "itching; keep away from eyes and flame."
 )
-TEXT = HEADER + TOP + HEART + BASE + CARRIER + STEPS + SAFETY
+PARTS = (HEADER, TOP, HEART, BASE, CARRIER, STEPS, SAFETY)
+
+
+def build_entry() -> str:
+    """Assemble the recipe in pyramid order: top, heart, base."""
+    return "".join(PARTS)
+
+
+TEXT = build_entry()
 
 OUTPUT_DIR = "/output"
 OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
